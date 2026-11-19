@@ -1,6 +1,6 @@
 # Aether Theme
 
-Ortak açık/koyu palet, Geist + JetBrains Mono fontları ve shadcn uyumlu Tailwind CSS v4 tokenları. Proje şablonu değildir; var olan uygulamaya kurulan CSS paketidir. JavaScript veya Next.js bağımlılığı yoktur.
+#FF7899 pembe vurgulu ortak açık/koyu palet, Geist + JetBrains Mono fontları ve shadcn uyumlu Tailwind CSS v4 tokenları. Proje şablonu değildir; var olan uygulamaya kurulan CSS paketidir. JavaScript veya Next.js bağımlılığı yoktur.
 
 ## Temayı geliştirme
 

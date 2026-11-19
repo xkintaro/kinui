@@ -1,7 +1,7 @@
 {
   "name": "@xkintaro/aether-theme",
   "version": "0.1.0",
-  "description": "Shared warm light/dark theme and typography for Tailwind CSS v4 and shadcn/ui.",
+  "description": "Shared light/dark theme with a #FF7899 pink accent and typography for Tailwind CSS v4 and shadcn/ui.",
   "type": "module",
   "license": "MIT",
   "style": "./styles/index.css",
