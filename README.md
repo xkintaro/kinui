@@ -9,7 +9,9 @@
 
 Renk değerleri yalnızca `packages/tokens/tokens.css` içinde tanımlıdır. Tailwind adaptörü renk değeri içermez, sadece `--color-primary: var(--primary)` gibi eşlemeler yapar.
 
-> Paketler henüz npm'de yayımlanmadı. Eski tek paketli sürüm (`@xkintaro/aether-theme`) `v0.1.0` etiketinde durur ve `npm install git+https://github.com/xkintaro/aether.git#v0.1.0` ile kurulmaya devam eder.
+[![@kinui/tokens](https://img.shields.io/npm/v/@kinui/tokens?label=%40kinui%2Ftokens)](https://www.npmjs.com/package/@kinui/tokens) [![@kinui/tailwind](https://img.shields.io/npm/v/@kinui/tailwind?label=%40kinui%2Ftailwind)](https://www.npmjs.com/package/@kinui/tailwind)
+
+> kinui, `@xkintaro/aether-theme` paketinin devamıdır. Eski tek paketli sürüm `v0.1.0` git etiketinde durur ve `npm install git+https://github.com/xkintaro/kinui.git#v0.1.0` ile kurulmaya devam eder. Yeni projelerde `@kinui/tailwind` ya da `@kinui/tokens` kullan.
 
 ## Kullanım
 
@@ -101,11 +103,16 @@ Windows'ta Turbopack alt süreç hatası görüldüğü için demo Webpack ile �
 
 ### Sürüm ve yayın
 
-İki paket aynı sürüm numarasıyla yükseltilir; `@kinui/tailwind` tam olarak eşleşen `@kinui/tokens` sürümüne bağlıdır (testler bunu kontrol eder). Yayın için önce npm'de `kinui` org'u oluşturulmalıdır:
+İki paket aynı sürüm numarasıyla yükseltilir; `@kinui/tailwind` tam olarak eşleşen `@kinui/tokens` sürümüne bağlıdır (testler bunu kontrol eder). Paketler npm'deki `kinui` org'u altında yayımlanır; hesapta 2FA açıktır ve her yayın tarayıcıdan onay ister.
+
+Yeni sürüm için iki `package.json`'daki `version` alanını ve `@kinui/tailwind` içindeki `@kinui/tokens` bağımlılığını birlikte yükselt, `npm install` ile kilit dosyasını güncelle, testleri çalıştır ve önce tokens'ı yayımla:
 
 ```bash
-npm publish --workspace=@kinui/tokens --workspace=@kinui/tailwind
+npm publish --workspace=@kinui/tokens
+npm publish --workspace=@kinui/tailwind
 ```
+
+Yeni paketler registry'de birkaç dakika içinde görünür. Her yayın paket başına bir git etiketiyle işaretlenir: `@kinui/tokens@0.1.0`, `@kinui/tailwind@0.1.0`. (`v0.1.0` etiketi eski `@xkintaro/aether-theme` sürümüne aittir.)
 
 ## Lisans
 
