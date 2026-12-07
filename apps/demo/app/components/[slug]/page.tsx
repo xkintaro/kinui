@@ -7,7 +7,7 @@ import { GalleryHeader } from "@/components/gallery-header";
 export function generateStaticParams() { return catalog.components.map(({slug}) => ({slug})); }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
  const {slug}=await params; const item=catalog.components.find(i=>i.slug===slug);
- return {title:item?`${item.name} · Aether`:"Aether"};
+ return {title:item?`${item.name} · kinui`:"kinui"};
 }
 export default async function ComponentPage({params}:{params:Promise<{slug:string}>}) {
  const {slug}=await params;

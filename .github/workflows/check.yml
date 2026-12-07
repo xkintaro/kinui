@@ -1,9 +1,9 @@
-name: Package checks
+name: Checks
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  package:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -12,5 +12,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
-      - run: npm pack
-      - run: npm run build
+      - name: Tests (packages, contrast, demo catalog)
+        run: npm test
+      - name: Package contents
+        run: npm run pack:check
+      - name: Typecheck demo
+        run: npm run typecheck
+      - name: Build demo
+        run: npm run build

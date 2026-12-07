@@ -1,47 +1,23 @@
 {
-  "name": "@xkintaro/aether-theme",
-  "version": "0.1.0",
-  "description": "Shared light/dark theme with a #FF7899 pink accent and typography for Tailwind CSS v4 and shadcn/ui.",
+  "name": "kinui",
+  "private": true,
   "type": "module",
   "license": "MIT",
-  "style": "./styles/index.css",
-  "exports": {
-    ".": "./styles/index.css",
-    "./tokens.css": "./styles/tokens.css",
-    "./fonts.css": "./styles/fonts.css",
-    "./tailwind.css": "./styles/tailwind.css"
-  },
-  "files": [
-    "styles",
-    "README.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
+  "workspaces": [
+    "packages/tokens",
+    "packages/tailwind",
+    "apps/demo"
   ],
   "scripts": {
-    "test": "node --test tests/package.test.mjs tests/catalog.test.mjs",
-    "prepack": "npm test",
-    "dev": "npm run dev --workspace=aether-demo",
-    "build": "npm run build --workspace=aether-demo",
-    "start": "npm run start --workspace=aether-demo",
-    "typecheck": "npm run typecheck --workspace=aether-demo"
-  },
-  "dependencies": {
-    "@fontsource-variable/geist": "5.3.0",
-    "@fontsource-variable/jetbrains-mono": "5.3.0"
-  },
-  "peerDependencies": {
-    "tailwindcss": "^4.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
+    "test": "node --test tests/*.test.mjs",
+    "dev": "npm run dev --workspace=kinui-demo",
+    "build": "npm run build --workspace=kinui-demo",
+    "start": "npm run start --workspace=kinui-demo",
+    "typecheck": "npm run typecheck --workspace=kinui-demo",
+    "pack:check": "npm pack --dry-run --workspace=@kinui/tokens --workspace=@kinui/tailwind"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xkintaro/aether.git"
-  },
-  "homepage": "https://github.com/xkintaro/aether#readme",
-  "workspaces": [
-    "demo"
-  ]
+    "url": "git+https://github.com/xkintaro/kinui.git"
+  }
 }

@@ -1,79 +1,112 @@
-# Aether Theme
+# kinui
 
-#FF7899 pembe vurgulu ortak açık/koyu palet, Geist + JetBrains Mono fontları ve shadcn uyumlu Tailwind CSS v4 tokenları. Proje şablonu değildir; var olan uygulamaya kurulan CSS paketidir. JavaScript veya Next.js bağımlılığı yoktur.
+#FF7899 pembe vurgulu açık/koyu tema: renk tokenları, Geist + JetBrains Mono fontları ve temel tipografi. Tokenlar framework'ten bağımsız düz CSS değişkenleridir; Tailwind CSS v4 ve shadcn/ui için ayrı bir adaptör paketi vardır.
 
-## Temayı geliştirme
+| Paket | İçerik | Ne zaman |
+|---|---|---|
+| [`@kinui/tokens`](packages/tokens) | Renk tokenları, fontlar, temel stiller. Bağımlılık olarak yalnızca fontlar. | React, Vue, Svelte, Astro, düz HTML: Tailwind olmayan her proje |
+| [`@kinui/tailwind`](packages/tailwind) | `@theme inline` eşlemeleri, `dark` varyantı, shadcn etiket fontları. `@kinui/tokens`'u kendisi kurar. | Tailwind v4 + shadcn/ui projeleri |
 
-Bu repo hem tema paketini hem de `demo/` içindeki Next.js + shadcn geliştirme uygulamasını içerir. Node.js 22 kullanabilirsin. Repo kökünde:
+Renk değerleri yalnızca `packages/tokens/tokens.css` içinde tanımlıdır. Tailwind adaptörü renk değeri içermez, sadece `--color-primary: var(--primary)` gibi eşlemeler yapar.
+
+> Paketler henüz npm'de yayımlanmadı. Eski tek paketli sürüm (`@xkintaro/aether-theme`) `v0.1.0` etiketinde durur ve `npm install git+https://github.com/xkintaro/aether.git#v0.1.0` ile kurulmaya devam eder.
+
+## Kullanım
+
+### Tailwind v4 + shadcn/ui
+
+```bash
+npm install @kinui/tailwind
+```
+
+`globals.css`:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@kinui/tailwind";
+```
+
+Projedeki eski `:root` / `.dark` renk tanımlarını, `@theme inline` eşlemelerini ve `next/font` font değişkenlerini kaldır. `components.json` ve bileşen dosyaları olduğu gibi kalır.
+
+```tsx
+<Button>Kaydet</Button>
+<a className="text-primary-text underline">Ayrıntılar</a>
+```
+
+### Tailwind olmadan
+
+```bash
+npm install @kinui/tokens
+```
+
+```css
+@import "@kinui/tokens";
+
+.button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 0.75rem;
+}
+.link {
+  color: var(--primary-text);
+}
+```
+
+Tek tek de alınabilir: `@kinui/tokens/tokens.css` (yalnızca renkler), `@kinui/tokens/fonts.css`, `@kinui/tokens/base.css`. Temel stiller yerel `@layer base` içindedir; uygulamanın kendi CSS'i her zaman önceliklidir.
+
+### Koyu tema
+
+`<html>` üzerindeki `.dark` sınıfı koyu temayı seçer. Tema seçimini saklamak ve değiştirmek uygulamanın işidir (Next.js'te `next-themes`, diğerlerinde birkaç satır JavaScript).
+
+### Renk tokenları
+
+shadcn adlandırmasını izler: `background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive` (her biri `-foreground` eşiyle), `border`, `input`, `ring`, `sidebar-*`, `chart-1` … `chart-5`.
+
+`--primary` bir dolgu rengidir: açık zeminde kontrastı 1.93:1 olduğu için metinde kullanılmaz. Metin ve linkler için `--primary-text` kullan (Tailwind'de `text-primary-text`). Açıkta `#a82a52`, koyuda `#ff7899`; tüm normal yüzeylerde en az 4.5:1.
+
+## Geliştirme
+
+Node.js 22. Repo kökünde:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-http://127.0.0.1:3000 adresini aç. Renkleri `styles/tokens.css`, fontları `styles/fonts.css`, eşlemeleri `styles/tailwind.css`, temel tipografiyi `styles/typography.css` içinde düzenle. Demo yerel pakete bağlıdır; CSS değişiklikleri geliştirme sunucusunda anında görünür. Tema yayımlamak, GitHub'dan tekrar kurmak veya CSS dosyası kopyalamak gerekmez.
+http://127.0.0.1:3000 adresinde demo açılır. Demo paketlere workspace üzerinden bağlıdır; `packages/` altındaki CSS değişiklikleri anında görünür.
 
 ```text
-styles/    Ortak tema paketi
-demo/      Next.js + gerçek shadcn bileşenleriyle önizleme
-tests/     Paket kontrolleri
+packages/tokens/     @kinui/tokens: tokens.css, fonts.css, base.css
+packages/tailwind/   @kinui/tailwind: theme.css, shadcn.css
+apps/demo/           Next.js 16 + Base UI shadcn önizlemesi (66 bileşen)
+tests/               Paket, kontrast ve katalog testleri
 ```
 
-Demo ana sayfası `demo/app/page.tsx` içindeki aranabilir katalogdur. Dokümantasyonun **All Components** bölümündeki 66 bileşenin her biri `/components/<bilesen>` adresinde açılır. Kaynak listesi `demo/lib/component-catalog.json`, canlı dokümandan bağımsız çıkarılan karşılaştırma listesi `demo/lib/docs-component-snapshot.json` içindedir (19 Ekim 2026).
+| Komut | Ne yapar |
+|---|---|
+| `npm test` | Paket yapısı, açık/koyu token eşitliği, Tailwind eşlemeleri, WCAG kontrast oranları, demo kataloğu |
+| `npm run typecheck` | Demo TypeScript kontrolü |
+| `npm run build` | Demo derlemesi |
+| `npm run pack:check` | Yayımlanacak paket içeriklerini listeler |
 
-59 sayfa resmî shadcn örneklerinden uyarlanmıştır; Data Table, Date Picker, Direction, Typography, Message, Message Scroller ve Trace için gerçek shadcn bileşenlerini kullanan yerel örnekler vardır. Data Table güncel TanStack Table v9 kullanır. Mesaj ve işlem akışı örnekleri API anahtarı gerektirmeyen yerel örnek verilerdir. `demo/THIRD_PARTY_NOTICES.md` kaynak ve lisans bilgisini içerir.
+Kontrast testi açık ve koyu temada metin çiftleri için 4.5:1, odak halkaları için 3:1 arar. Bir rengi değiştirdiğinde bu test kırılırsa değer erişilebilirlik sınırının altına düşmüştür.
 
-Örnekler `demo/examples/`, gerçek UI bileşenleri `demo/components/ui/` içindedir. Demo bileşenini değiştirmek, diğer uygulamaların bileşen kodunu değiştirmez; paylaşılan kısım `styles/` altındaki temadır. Yeni shadcn bileşenlerini `demo/` klasöründe ekle; oradaki `components.json` ayarlarını ve tema importunu koru.
+### Demo
 
-`npm test` paket kontrollerini, `npm run build` demo derlemesini, `npm run typecheck` TypeScript kontrolünü çalıştırır. `npm pack` yalnızca tema dosyalarını ve paket dokümanını dağıtır; `demo/`, Next.js ve React bağımlılıkları tema paketine girmez. Npm workspaces sayesinde tek kurulum ve tek kilit dosyası kullanılır. Windows çalışma alanında Turbopack alt süreç hatası görüldüğü için demo, Next.js’in desteklediği Webpack derleyicisini kullanır. Eski uygulama dizinine ihtiyaç yoktur.
+Ana sayfa aranabilir bir katalogdur; shadcn dokümantasyonundaki 66 bileşenin her biri `/components/<bilesen>` adresinde açılır. Liste `apps/demo/lib/component-catalog.json` içindedir ve testlerde `tests/fixtures/docs-component-snapshot.json` (19 Ekim 2026'da dokümandan çıkarılan liste) ile karşılaştırılır. Kaynak ve lisans bilgisi `apps/demo/THIRD_PARTY_NOTICES.md` içindedir.
 
-## Kullanım
+Windows'ta Turbopack alt süreç hatası görüldüğü için demo Webpack ile çalışır.
 
-Kaynak repo: https://github.com/xkintaro/aether (özel). npm yayını henüz yapılmadı; şu an doğrudan GitHub sürümünden kurulabilir:
+### Sürüm ve yayın
+
+İki paket aynı sürüm numarasıyla yükseltilir; `@kinui/tailwind` tam olarak eşleşen `@kinui/tokens` sürümüne bağlıdır (testler bunu kontrol eder). Yayın için önce npm'de `kinui` org'u oluşturulmalıdır:
 
 ```bash
-npm install git+https://github.com/xkintaro/aether.git#v0.1.0
+npm publish --workspace=@kinui/tokens --workspace=@kinui/tailwind
 ```
 
-Özel repo olduğu için kurulum yapan bilgisayarda GitHub erişimi gerekir. Paket adı yine `@xkintaro/aether-theme` olarak kullanılır. Yerel dağıtım için `npm pack` ile `.tgz` üretilebilir. Npm yayını tamamlanınca kurulum `npm install @xkintaro/aether-theme` olacaktır; npm scope'u yayımlayacak hesabın sahipliğine göre kesinleştirilmelidir.
+## Lisans
 
-Tailwind v4 + shadcn projesinde `globals.css`:
-
-```css
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@xkintaro/aether-theme";
-```
-
-Eski tema `:root` / `.dark` tanımlarını, tema eşlemelerini ve `next/font` font değişkenlerini kaldır. Çakışan font sınıflarını layout'tan çıkar. Paket fontları kendi bağımlılıklarından yükler; Google sunucularına tarayıcı isteği yapmaz. Türkçe latin-ext dahildir.
-
-Mevcut shadcn `components.json`, bileşen dosyaları ve `next-themes` kurulumu korunur. `<html>` üzerindeki `.dark` sınıfı koyu temayı seçer. Tema seçicinin durumu ve saklanması uygulamanın sorumluluğundadır. Yalnızca açık ve koyu tema vardır.
-
-```tsx
-<Button>Kaydet</Button>
-<div className="bg-card text-card-foreground border border-border rounded-lg">
-  Her projede aynı tema.
-</div>
-```
-
-## İçerik
-
-- Varsayılan import: fontlar, tüm renk tokenları, Tailwind eşlemeleri ve temel tipografi.
-- `@xkintaro/aether-theme/tokens.css`: Tailwind kullanmayan projeler için yalnızca CSS renk değişkenleri.
-- `@xkintaro/aether-theme/fonts.css`: Font dosyaları ve kaynak font değişkenleri.
-- `@xkintaro/aether-theme/tailwind.css`: İsteğe bağlı ayrı Tailwind v4 eşlemeleri.
-
-Bu paket renk, font ve köşe tutarlılığını sağlar. Bileşen kodunu dağıtmaz; ortak buton/kart davranışları gelecekte ayrı bir UI paketine taşınabilir.
-
-## Geliştirme ve sürümler
-
-```bash
-npm ci
-npm test
-npm pack
-```
-
-Tema değişince sürümü yükselt (`npm version patch`), kontrol et ve yayımla. Uygulamalarda yeni sürüme geçmek açıkça yapılan bir bağımlılık güncellemesidir; kendiliğinden güncellenmez. Aynı görünüm için projelerde aynı paket sürümünü kullan.
-
-Yayımlama komutu `npm publish --access public` olur; önce GitHub repo ve npm hesap/scope sahipliği tamamlanmalıdır. Bu tema MIT lisansı ile lisanslanmıştır (bkz. `LICENSE`). Fontların lisansları kendi bağımlılık paketlerinde bulunur.
+MIT, bkz. [LICENSE](LICENSE). Font lisansları kendi `@fontsource-variable` paketlerindedir.

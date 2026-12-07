@@ -1,0 +1,15 @@
+/*
+ * Mono labels for shadcn/ui components, matched by their data-slot names.
+ * tests/packages.test.mjs checks that every slot listed here still exists in
+ * the demo components, so a renamed slot fails the tests instead of silently
+ * losing the font.
+ */
+@layer base {
+  [data-slot="badge"],
+  [data-slot="sidebar-menu-button"],
+  [data-slot="sidebar-group-label"],
+  [data-slot="label"],
+  [data-slot="table-head"] {
+    font-family: var(--font-jetbrains-mono);
+  }
+}

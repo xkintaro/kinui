@@ -1,5 +1,5 @@
 {
-  "name": "aether-demo",
+  "name": "kinui-demo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,7 +12,7 @@
     "@base-ui/react": "1.8.0",
     "@shadcn/react": "^0.3.1",
     "@tanstack/react-table": "^9.3.1",
-    "@xkintaro/aether-theme": "file:..",
+    "@kinui/tailwind": "0.1.0",
     "class-variance-authority": "0.7.1",
     "cmdk": "^1.1.1",
     "cn": "0.4.0",

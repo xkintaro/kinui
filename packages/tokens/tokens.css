@@ -1,4 +1,9 @@
-/* Aether light and dark semantic tokens. */
+/*
+ * kinui semantic color tokens.
+ * Light values live on :root, dark values on .dark.
+ * --primary is a fill color: on the light background it is only 1.93:1,
+ * so use --primary-text for text and links on regular surfaces.
+ */
 :root {
   color-scheme: light;
   --background: #e9e0e1;
@@ -9,6 +14,7 @@
   --popover-foreground: #1b1617;
   --primary: #ff7899;
   --primary-foreground: #2b0d16;
+  --primary-text: #a82a52;
   --secondary: #ede4e5;
   --secondary-foreground: #1b1617;
   --muted: #ede4e5;
@@ -45,6 +51,7 @@
   --popover-foreground: #f5e4e7;
   --primary: #ff7899;
   --primary-foreground: #2b0d16;
+  --primary-text: #ff7899;
   --secondary: #262122;
   --secondary-foreground: #f5e4e7;
   --muted: #262122;

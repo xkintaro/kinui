@@ -1,0 +1,43 @@
+{
+  "name": "@kinui/tokens",
+  "version": "0.1.0",
+  "description": "kinui design tokens as plain CSS variables: light/dark colors, fonts and base styles. Works without Tailwind or any framework.",
+  "license": "MIT",
+  "style": "./index.css",
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./base.css": "./base.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.css",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "theme",
+    "dark-mode"
+  ],
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xkintaro/kinui.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/xkintaro/kinui#readme"
+}
