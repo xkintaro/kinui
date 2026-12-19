@@ -8,40 +8,42 @@
  * --primary is a fill color: on the light background it is only 1.93:1,
  * so use --primary-text for text and links on regular surfaces.
  *
- * Values are precise enough to paint exactly the colors of the earlier hex
- * palette, including when mixed with opacity (border/80, ring/50). Alphas such
- * as 0.12156 are the 8-bit alphas browsers used for the old rgba() values
- * (31/255), kept just below rounding edges. tests/colors.test.mjs pins them.
+ * Light surfaces (background, card, muted, accent, sidebar) derive from
+ * --brand-hue. The other values are precise enough to paint exactly the colors
+ * of the earlier hex palette, including when mixed with opacity (border/80,
+ * ring/50). Alphas such as 0.12156 are the 8-bit alphas browsers used for the
+ * old rgba() values (31/255), kept just below rounding edges.
+ * tests/fixtures/token-colors.json pins every rendered color.
  */
 :root {
   color-scheme: light;
   --brand-hue: 6.704;
 
-  --background: oklch(91.41% 0.0099 9.6);
+  --background: oklch(96.5% 0.006 var(--brand-hue));
   --foreground: oklch(20.66% 0.0083 4);
-  --card: oklch(95.18% 0.00765 7);
+  --card: oklch(99% 0.003 var(--brand-hue));
   --card-foreground: oklch(20.66% 0.0083 4);
-  --popover: oklch(95.18% 0.00765 7);
+  --popover: oklch(99% 0.003 var(--brand-hue));
   --popover-foreground: oklch(20.66% 0.0083 4);
   --primary: oklch(73.917% 0.1666 var(--brand-hue));
   --primary-foreground: oklch(21.14% 0.051 3.7);
   --primary-text: oklch(49.43% 0.1634 var(--brand-hue));
-  --secondary: oklch(92.62% 0.0099 9.5);
+  --secondary: oklch(94% 0.008 var(--brand-hue));
   --secondary-foreground: oklch(20.66% 0.0083 4);
-  --muted: oklch(92.62% 0.0099 9.5);
+  --muted: oklch(94% 0.008 var(--brand-hue));
   --muted-foreground: oklch(45.89% 0.01216 2.4);
-  --accent: oklch(87.93% 0.01242 4.8);
+  --accent: oklch(91.5% 0.011 var(--brand-hue));
   --accent-foreground: oklch(20.66% 0.0083 4);
   --destructive: oklch(46.86% 0.1737 27.23);
   --destructive-foreground: oklch(100% 0 0);
   --border: oklch(20.66% 0.0083 4 / 0.12156);
   --input: oklch(20.66% 0.0083 4 / 0.2196);
   --ring: oklch(51.95% 0.16959 calc(var(--brand-hue) + 0.21));
-  --sidebar: oklch(87.93% 0.01242 4.8);
+  --sidebar: oklch(94% 0.008 var(--brand-hue));
   --sidebar-foreground: oklch(20.66% 0.0083 4);
   --sidebar-primary: oklch(73.917% 0.1666 var(--brand-hue));
   --sidebar-primary-foreground: oklch(21.14% 0.051 3.7);
-  --sidebar-accent: oklch(92.62% 0.0099 9.5);
+  --sidebar-accent: oklch(91.5% 0.011 var(--brand-hue));
   --sidebar-accent-foreground: oklch(20.66% 0.0083 4);
   --sidebar-border: oklch(20.66% 0.0083 4 / 0.12156);
   --sidebar-ring: oklch(51.95% 0.16959 calc(var(--brand-hue) + 0.21));
