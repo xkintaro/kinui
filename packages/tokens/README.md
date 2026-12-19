@@ -21,6 +21,14 @@ Token names follow shadcn/ui: `--background`, `--foreground`, `--primary`, `--pr
 
 `--primary` is a fill color. For text and links use `--primary-text`, which meets WCAG AA (4.5:1) on every regular surface in both themes.
 
+Colors are written in OKLCH. The accent family (`--primary`, `--primary-text`, `--ring`, `--sidebar-primary`, `--sidebar-ring`, `--chart-1`) takes its hue from one variable:
+
+```css
+:root {
+  --brand-hue: 250; /* blue accent instead of pink (6.704) */
+}
+```
+
 For Tailwind CSS v4 and shadcn/ui use [`@kinui/tailwind`](https://www.npmjs.com/package/@kinui/tailwind).
 
 MIT

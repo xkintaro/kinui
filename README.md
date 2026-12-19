@@ -68,6 +68,16 @@ shadcn adlandırmasını izler: `background`, `foreground`, `card`, `popover`, `
 
 `--primary` bir dolgu rengidir: açık zeminde kontrastı 1.93:1 olduğu için metinde kullanılmaz. Metin ve linkler için `--primary-text` kullan (Tailwind'de `text-primary-text`). Açıkta `#a82a52`, koyuda `#ff7899`; tüm normal yüzeylerde en az 4.5:1.
 
+Değerler OKLCH ile yazılır: `oklch(açıklık doygunluk ton)`. Vurgu ailesi (`primary`, `primary-text`, `ring`, `sidebar-primary`, `sidebar-ring`, `chart-1`) tonunu tek bir değişkenden alır:
+
+```css
+:root {
+  --brand-hue: 250; /* pembe (6.704) yerine mavi vurgu */
+}
+```
+
+`tests/fixtures/token-colors.json` her tokenın ekrana basılan sRGB değerini sabitler. Bir renk değişikliği bu dosya da güncellenmeden testlerden geçmez; böylece kazara renk kayması olmaz.
+
 ## Geliştirme
 
 Node.js 22. Repo kökünde:
