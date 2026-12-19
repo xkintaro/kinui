@@ -1,6 +1,6 @@
 {
   "name": "@kinui/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "kinui design tokens as plain CSS variables: light/dark colors, fonts and base styles. Works without Tailwind or any framework.",
   "license": "MIT",
   "style": "./index.css",
